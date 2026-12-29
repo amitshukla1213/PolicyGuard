@@ -1,0 +1,95 @@
+@{
+    Layout = null;
+    var pagePath = ViewContext.RouteData.Values["page"]?.ToString();
+    var isAuthenticationLandingPage = pagePath is "/Account/Login" or "/Account/Register";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - PolicyGuard</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/app.css" />
+</head>
+<body class="identity-page @(isAuthenticationLandingPage ? "identity-auth-landing" : string.Empty)">
+    <div class="identity-shell">
+        @if (!isAuthenticationLandingPage)
+        {
+            <aside class="identity-sidebar">
+            <div class="identity-sidebar-brand-block">
+                <div class="identity-sidebar-brand" aria-label="PolicyGuard">
+                    <span class="identity-sidebar-brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+                    <span class="identity-sidebar-brand-copy">
+                        <strong>PolicyGuard</strong>
+                        <small>Trusted AI workspace</small>
+                    </span>
+                </div>
+                <div class="identity-workspace-status">
+                    <span class="identity-status-dot" aria-hidden="true"></span>
+                    <span>Private workspace</span>
+                </div>
+            </div>
+
+            <nav class="identity-sidebar-nav" aria-label="Main navigation">
+                <div class="identity-nav-section-label identity-nav-section-label-spaced">Your account</div>
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <a class="identity-nav-link" href="/Identity/Account/Manage">
+                        <span class="identity-nav-icon" aria-hidden="true">◉</span>
+                        <span>Account settings</span>
+                    </a>
+                    <a class="identity-nav-link" href="/Identity/Account/Logout">
+                        <span class="identity-nav-icon" aria-hidden="true">←</span>
+                        <span>Sign out</span>
+                    </a>
+                    @if (User.IsInRole("IT"))
+                    {
+                        <a class="identity-nav-link" href="/admin/roles">
+                            <span class="identity-nav-icon" aria-hidden="true">⚙</span>
+                            <span>Manage roles</span>
+                        </a>
+                    }
+                }
+                else
+                {
+                    <a class="identity-nav-link" href="/Identity/Account/Login">
+                        <span class="identity-nav-icon" aria-hidden="true">→</span>
+                        <span>Sign in</span>
+                    </a>
+                    <a class="identity-nav-link" href="/Identity/Account/Register">
+                        <span class="identity-nav-icon" aria-hidden="true">+</span>
+                        <span>Create account</span>
+                    </a>
+                }
+            </nav>
+
+            <div class="identity-sidebar-footer">
+                <div class="identity-sidebar-footer-line"></div>
+                <p>Designed for responsible internal AI</p>
+                <span>PolicyGuard · Secure by default</span>
+            </div>
+            </aside>
+        }
+
+        <div class="identity-workspace">
+            <header class="identity-header">
+                <div class="identity-header-context">
+                    <span class="identity-header-kicker">PRIVATE KNOWLEDGE WORKSPACE</span>
+                    <span class="identity-header-divider" aria-hidden="true"></span>
+                    <span class="identity-header-label">Evidence-first answers for your team</span>
+                </div>
+                <a class="identity-home-link" href="/" aria-label="Go to PolicyGuard home">
+                    <span class="identity-home-link-mark" aria-hidden="true">⌂</span>
+                    Home
+                </a>
+            </header>
+            <main class="identity-main">
+                @RenderBody()
+            </main>
+        </div>
+    </div>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,153 @@
+﻿@page "/"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.Authorization
+@attribute [Authorize]
+@inject PolicyGuard.Web.ViewModels.HomeViewModel ViewModel
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await ViewModel.InitializeAsync();
+    }
+}
+
+<PageTitle>PolicyGuard</PageTitle>
+
+<section class="workspace-hero">
+    <div class="hero-copy">
+        <div class="eyebrow-row">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <p class="eyebrow">SECURE INTERNAL SEARCH</p>
+        </div>
+        <h1>Your company knowledge,<br /><span>ready to reason over.</span></h1>
+        <p class="lede">Ask questions in plain language and get grounded answers from the documents your team is allowed to see.</p>
+        <div class="trust-points" aria-label="PolicyGuard protections">
+            <span><b aria-hidden="true">✓</b> Role-aware access</span>
+            <span><b aria-hidden="true">✓</b> PII masked</span>
+            <span><b aria-hidden="true">✓</b> Sources included</span>
+        </div>
+    </div>
+    <div class="hero-orbit" aria-hidden="true">
+        <div class="orbit-ring orbit-ring-outer"></div>
+        <div class="orbit-ring orbit-ring-inner"></div>
+        <div class="orbit-core"><span>PG</span></div>
+        <span class="orbit-node orbit-node-one">AI</span>
+        <span class="orbit-node orbit-node-two">✓</span>
+        <span class="orbit-node orbit-node-three">▦</span>
+    </div>
+</section>
+
+<section class="workspace-grid">
+    <section class="card action-card upload-card">
+        <div class="card-heading">
+            <div class="card-icon upload-icon" aria-hidden="true">↑</div>
+            <div>
+                <p class="card-label">BUILD YOUR LIBRARY</p>
+                <h2>Index a document</h2>
+            </div>
+        </div>
+        <p class="card-description">Bring in a policy, contract, or manual. PolicyGuard extracts and prepares it for secure search.</p>
+        <label class="file-dropzone" for="document-upload">
+            <InputFile id="document-upload" OnChange="ViewModel.SetFile" accept=".pdf,.md,.markdown,.txt" />
+            <span class="dropzone-icon" aria-hidden="true">↑</span>
+            <strong>Choose a document</strong>
+            <span>PDF, Markdown, or text · up to 25 MB</span>
+        </label>
+        <fieldset class="access-role-picker">
+            <legend>Who can access this document?</legend>
+            @if (ViewModel.AvailableAccessRoles.Count == 0)
+            {
+                <p class="access-role-empty">No access roles are assigned to your account. Ask an IT administrator to assign HR, Sales, Finance, or IT before uploading.</p>
+            }
+            else
+            {
+                <p>Select one or more roles assigned to your account.</p>
+                <div class="access-role-options">
+                    @foreach (var role in ViewModel.AvailableAccessRoles)
+                    {
+                        <label class="access-role-option">
+                            <input type="checkbox"
+                                   checked="@ViewModel.IsAccessRoleSelected(role)"
+                                   @onchange="args => ViewModel.SetAccessRole(role, args.Value is true)" />
+                            <span>@role</span>
+                        </label>
+                    }
+                </div>
+            }
+        </fieldset>
+        <button class="primary-button" disabled="@ViewModel.IsBusy" @onclick="ViewModel.UploadAsync">
+            <span>@(ViewModel.IsBusy ? "Indexing document..." : "Upload and index")</span>
+            <span aria-hidden="true">→</span>
+        </button>
+    </section>
+
+    <section class="card action-card ask-card">
+        <div class="card-heading">
+            <div class="card-icon ask-icon" aria-hidden="true">✦</div>
+            <div>
+                <p class="card-label">ASK WITH CONFIDENCE</p>
+                <h2>Ask your knowledge base</h2>
+            </div>
+        </div>
+        <p class="card-description">Your question is matched against authorized documents. Answers always show their evidence.</p>
+        <label class="question-box">
+            <span class="visually-hidden">Your question</span>
+            <textarea @bind="ViewModel.Question" placeholder="What would you like to find out?"></textarea>
+            <span class="question-hint">Try: “What is the approval process for a new supplier contract?”</span>
+        </label>
+        <button class="primary-button" disabled="@ViewModel.IsBusy" @onclick="ViewModel.AskAsync">
+            <span>@(ViewModel.IsBusy ? "Searching sources..." : "Search and answer")</span>
+            <span aria-hidden="true">→</span>
+        </button>
+    </section>
+</section>
+
+@if (!string.IsNullOrWhiteSpace(ViewModel.StatusMessage))
+{
+    <div class="status" role="status">
+        <span class="status-mark" aria-hidden="true">i</span>
+        <span>@ViewModel.StatusMessage</span>
+    </div>
+}
+
+@if (!string.IsNullOrWhiteSpace(ViewModel.Answer))
+{
+    <section class="answer card answer-card">
+        <div class="answer-heading">
+            <div>
+                <p class="card-label">RESPONSE</p>
+                <h2>Grounded answer</h2>
+            </div>
+            <span class="badge"><span aria-hidden="true">✓</span> Evidence attached</span>
+        </div>
+        <div class="answer-text">@ViewModel.Answer</div>
+
+        <div class="sources-heading">
+            <h3>Source trail</h3>
+            <span>@ViewModel.Sources.Count @(ViewModel.Sources.Count == 1 ? "source" : "sources")</span>
+        </div>
+        @if (ViewModel.Sources.Count == 0)
+        {
+            <p class="muted">No matching source chunks were found.</p>
+        }
+        else
+        {
+            <div class="sources">
+                @foreach (var source in ViewModel.Sources)
+                {
+                    <article class="source-item">
+                        <div class="source-index" aria-hidden="true">§</div>
+                        <div class="source-content">
+                            <div class="source-meta">
+                                <strong>@source.FileName</strong>
+                                <span>Chunk @source.ChunkIndex</span>
+                                <span>@source.Score.ToString("P0") match</span>
+                            </div>
+                            <p>@source.Excerpt</p>
+                        </div>
+                    </article>
+                }
+            </div>
+        }
+    </section>
+}

@@ -1,0 +1,14 @@
+@using Microsoft.AspNetCore.Identity
+@using PolicyGuard.Infrastructure.Identity
+@inject SignInManager<ApplicationUser> SignInManager
+
+<nav class="account-nav" aria-label="Account settings">
+    <a class="account-nav-link @ManageNavPages.IndexNavClass(ViewContext)" asp-page="./Index">
+        <span class="account-nav-icon" aria-hidden="true">◉</span>
+        <span><strong>Profile</strong><small>Account information</small></span>
+    </a>
+    <a class="account-nav-link @ManageNavPages.ChangePasswordNavClass(ViewContext)" asp-page="./ChangePassword">
+        <span class="account-nav-icon" aria-hidden="true">⌁</span>
+        <span><strong>Password</strong><small>Keep your account secure</small></span>
+    </a>
+</nav>

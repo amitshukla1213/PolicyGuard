@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/PolicyGuard.Application/PolicyGuard.Application.csproj" />
+    <Project Path="src/PolicyGuard.Domain/PolicyGuard.Domain.csproj" />
+    <Project Path="src/PolicyGuard.Infrastructure/PolicyGuard.Infrastructure.csproj" />
+    <Project Path="src/PolicyGuard.Web/PolicyGuard.Web.csproj" />
+  </Folder>
+</Solution>

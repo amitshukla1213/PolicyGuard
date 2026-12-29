@@ -1,0 +1,13 @@
+@page
+@model PolicyGuard.Web.Areas.Identity.Pages.Account.Manage.TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = "Unavailable";
+}
+
+<div class="account-empty-state">
+    <span class="account-empty-icon" aria-hidden="true">—</span>
+    <p class="account-eyebrow">ACCOUNT SECURITY</p>
+    <h1>Two-factor authentication is not available</h1>
+    <p>This account area does not offer two-factor authentication. Use the password settings to manage your account security.</p>
+    <a class="account-primary-link" asp-page="./ChangePassword">Manage password <span aria-hidden="true">→</span></a>
+</div>

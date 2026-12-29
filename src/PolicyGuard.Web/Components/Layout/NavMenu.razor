@@ -1,0 +1,68 @@
+﻿<div class="brand-block">
+    <div class="brand" aria-label="PolicyGuard">
+        <span class="brand-mark" aria-hidden="true">
+            <span></span><span></span><span></span>
+        </span>
+        <span class="brand-copy">
+            <strong>PolicyGuard</strong>
+            <small>Trusted AI workspace</small>
+        </span>
+    </div>
+    <div class="workspace-status">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span>Private workspace</span>
+    </div>
+</div>
+
+<input type="checkbox" title="Navigation menu" class="navbar-toggler" />
+
+<div class="nav-scrollable" onclick="document.querySelector('.navbar-toggler').click()">
+    <nav class="nav flex-column">
+        <div class="nav-section-label nav-section-label-spaced">Your account</div>
+        <AuthorizeView>
+            <Authorized Context="authorizedUser">
+                <div class="nav-item px-3">
+                    <a class="nav-link" href="/Identity/Account/Manage">
+                        <span class="nav-icon" aria-hidden="true">◉</span>
+                        <span>Account settings</span>
+                    </a>
+                </div>
+                <div class="nav-item px-3">
+                    <a class="nav-link" href="/Identity/Account/Logout">
+                        <span class="nav-icon" aria-hidden="true">←</span>
+                        <span>Sign out</span>
+                    </a>
+                </div>
+                <AuthorizeView Roles="IT">
+                    <div class="nav-item px-3">
+                        <a class="nav-link" href="/admin/roles">
+                            <span class="nav-icon" aria-hidden="true">⚙</span>
+                            <span>Manage roles</span>
+                        </a>
+                    </div>
+                </AuthorizeView>
+            </Authorized>
+            <NotAuthorized>
+                <div class="nav-item px-3">
+                    <a class="nav-link" href="/Identity/Account/Login">
+                        <span class="nav-icon" aria-hidden="true">→</span>
+                        <span>Sign in</span>
+                    </a>
+                </div>
+                <div class="nav-item px-3">
+                    <a class="nav-link" href="/Identity/Account/Register">
+                        <span class="nav-icon" aria-hidden="true">+</span>
+                        <span>Create account</span>
+                    </a>
+                </div>
+            </NotAuthorized>
+        </AuthorizeView>
+    </nav>
+</div>
+
+<div class="sidebar-footer">
+    <div class="sidebar-footer-line"></div>
+    <p>Designed for responsible internal AI</p>
+    <span>PolicyGuard · Secure by default</span>
+</div>
+

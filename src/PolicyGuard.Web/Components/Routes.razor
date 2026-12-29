@@ -1,0 +1,18 @@
+﻿<Router AppAssembly="typeof(Program).Assembly" NotFoundPage="typeof(Pages.NotFound)">
+    <Found Context="routeData">
+        <AuthorizeRouteView RouteData="routeData" DefaultLayout="typeof(Layout.MainLayout)">
+            <NotAuthorized>
+                <AuthorizeView>
+                    <Authorized Context="authorizedContext">
+                        <RedirectToAccessDenied />
+                    </Authorized>
+                    <NotAuthorized Context="anonymousContext">
+                        <p role="alert">You must sign in to access this page.</p>
+                        <a href="/Identity/Account/Login">Sign in</a>
+                    </NotAuthorized>
+                </AuthorizeView>
+            </NotAuthorized>
+        </AuthorizeRouteView>
+        <FocusOnNavigate RouteData="routeData" Selector="h1" />
+    </Found>
+</Router>

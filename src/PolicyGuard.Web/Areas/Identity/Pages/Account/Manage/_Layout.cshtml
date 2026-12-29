@@ -1,0 +1,17 @@
+@{
+    Layout = "/Pages/Shared/_IdentityLayout.cshtml";
+}
+
+<div class="account-shell identity-workspace-frame">
+    <aside class="account-sidebar">
+        <div class="account-sidebar-label">Account</div>
+        <partial name="_ManageNav" />
+    </aside>
+    <section class="account-content">
+        @RenderBody()
+    </section>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

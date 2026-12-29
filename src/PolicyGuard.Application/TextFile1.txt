@@ -1,0 +1,38 @@
+﻿ENTERPRISE GEN AI PORTFOLIO BRIEF
+PolicyGuard: Secure Company Document Assistant
+A GDPR and EU AI Act-ready internal AI search tool for contracts, HR policies, and manuals.
+1. The Use Case
+Employees at mid-to-large companies spend hours searching through thousands of internal PDFs—
+such as client contracts, HR rules, and IT guides. To save time, many paste sensitive files into public
+AI tools, which creates major risks: personal data leaks (GDPR violations), staff viewing restricted
+files, and unverified AI answers with no record of where they came from.
+PolicyGuard solves this by providing a private, company-hosted AI assistant. Employees ask
+questions in plain language and receive fast, accurate answers strictly from the documents they are
+allowed to see.
+2. Core Requirements
+Requirement
+What It Must Do (In Simple Terms)
+PII Masking (GDPR)
+Automatically hide names, emails, phone numbers, and IBANs before any text
+is sent to an AI model.
+Access Control (RBAC)
+Check the user's role (e.g., Sales vs. HR) during search so employees can
+only see documents they have permission to view.
+Citations & Safe Fallback
+Always show the exact source document and section. If no authorized match
+exists, say "I cannot verify this" instead of guessing.
+Audit Logging (EU AI Act)
+Record every question, user role, masked data flag, source chunks used, and
+response time for compliance reviews.
+3. The Solution (How It Works)
+1. Ask: An employee logs in and asks a question (e.g., "What are the payment terms for Acme
+GmbH?").
+2. Mask: A privacy filter replaces any personal details in the prompt with safe placeholders like
+[PERSON_1] or [IBAN_1].
+3. Search with Permissions: The system searches the vector database using the user's role filter,
+returning only authorized paragraphs.
+4. Answer & Log: The AI writes a short answer using only those paragraphs, attaches source
+citations, and saves a full entry to the audit log.
+Recommended Tech Stack: C# / .NET 9 (ASP.NET Core) • PostgreSQL with pgvector • Local Ollama
+or EU-hosted Azure OpenAI • OpenTelemetry • Docker Compose (one-command setup).
+PolicyGuard — Enterprise Gen AI Brief

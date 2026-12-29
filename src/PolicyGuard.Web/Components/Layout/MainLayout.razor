@@ -1,0 +1,31 @@
+﻿@inherits LayoutComponentBase
+
+<div class="page">
+    <div class="sidebar">
+        <NavMenu />
+    </div>
+
+    <main>
+        <header class="top-row">
+            <div class="top-row-context">
+                <span class="top-row-kicker">PRIVATE KNOWLEDGE WORKSPACE</span>
+                <span class="top-row-divider" aria-hidden="true"></span>
+                <span class="top-row-label">Evidence-first answers for your team</span>
+            </div>
+            <a class="top-row-home" href="/" aria-label="Go to PolicyGuard home">
+                <span class="top-row-home-mark" aria-hidden="true">⌂</span>
+                Home
+            </a>
+        </header>
+
+        <article class="content">
+            @Body
+        </article>
+    </main>
+</div>
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
